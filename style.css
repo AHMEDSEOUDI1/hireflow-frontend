@@ -1,0 +1,716 @@
+/* General Styling */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f5f7fa;
+    color: #333;
+}
+
+a {
+    color: #457b9d;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.muted {
+    color: #777;
+    font-size: 14px;
+}
+
+/* Navigation */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 20px 8%;
+    background-color: #16324f;
+    color: white;
+}
+
+.brand span {
+    color: #f4a261;
+}
+
+.navbar a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    transition: color 0.3s ease;
+}
+
+.navbar a:hover {
+    color: #f4a261;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.nav-user {
+    color: #f4a261;
+}
+
+/* Hero Section */
+.hero {
+    background: linear-gradient(135deg, #16324f, #457b9d);
+    color: white;
+    text-align: center;
+    padding: 90px 20px;
+}
+
+.hero h1 {
+    font-size: 38px;
+    margin-bottom: 15px;
+    animation: fadeInUp 0.8s ease-out;
+}
+
+.hero p {
+    font-size: 17px;
+    margin-bottom: 25px;
+    animation: fadeInUp 0.8s ease-out 0.2s both;
+}
+
+.hero-btn {
+    display: inline-block;
+    background-color: #f4a261;
+    color: #16324f;
+    padding: 12px 25px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: transform 0.3s ease, background-color 0.3s ease;
+}
+
+.hero-btn:hover {
+    background-color: #e9b27f;
+    transform: scale(1.05);
+}
+
+/* Sections */
+.section,
+.jobs-section {
+    padding: 50px 8%;
+}
+
+.section > h2,
+.jobs-section > h2 {
+    color: #16324f;
+    font-size: 28px;
+    margin-bottom: 12px;
+}
+
+#jobs {
+    text-align: center;
+}
+
+.section-description {
+    color: #777;
+    margin-bottom: 25px;
+}
+
+/* Buttons */
+button {
+    background-color: #16324f;
+    color: white;
+    padding: 13px 25px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 15px;
+    transition: background-color 0.3s ease, transform 0.1s ease;
+}
+
+button:hover {
+    background-color: #457b9d;
+}
+
+button:active {
+    transform: scale(0.97);
+}
+
+button:disabled {
+    background-color: #aaa;
+    cursor: not-allowed;
+}
+
+.btn-small {
+    padding: 7px 14px;
+    font-size: 13px;
+    margin: 2px;
+}
+
+.btn-secondary {
+    background-color: #6c757d;
+}
+
+.btn-danger {
+    background-color: #d62828;
+}
+
+.btn-danger:hover {
+    background-color: #a4161a;
+}
+
+/* Inputs */
+input,
+select,
+textarea {
+    width: 100%;
+    padding: 11px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 15px;
+    font-family: Arial, sans-serif;
+    transition: border-color 0.3s ease;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: none;
+    border-color: #457b9d;
+}
+
+/* Search and filters */
+.filters,
+.toolbar {
+    display: flex;
+    gap: 10px;
+    max-width: 900px;
+    margin: 0 auto 20px;
+}
+
+.toolbar {
+    max-width: none;
+}
+
+/* Job cards */
+.jobs-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 20px;
+    max-width: 1100px;
+    margin: 30px auto;
+    text-align: left;
+}
+
+.placeholder {
+    color: #888;
+    text-align: center;
+    grid-column: 1 / -1;
+}
+
+.job-card {
+    background-color: white;
+    padding: 25px;
+    border-radius: 10px;
+    border: 1px solid #e5e5e5;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.06);
+    cursor: pointer;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    animation: fadeInUp 0.5s ease-out both;
+}
+
+.job-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+}
+
+.job-card h3 {
+    color: #16324f;
+    font-size: 20px;
+    margin-bottom: 12px;
+}
+
+.job-card p {
+    color: #666;
+    margin: 8px 0;
+}
+
+.price {
+    color: #e76f51;
+    font-size: 20px;
+    font-weight: bold;
+    margin: 12px 0 6px;
+}
+
+.chip {
+    display: inline-block;
+    background-color: #e8f1f8;
+    color: #16324f;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 13px;
+    margin: 2px 4px 2px 0;
+}
+
+/* Error Message */
+.error {
+    color: #d62828;
+    text-align: center;
+    grid-column: 1 / -1;
+}
+
+/* Cards (white boxes) */
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    border: 1px solid #e5e5e5;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.06);
+    margin-bottom: 25px;
+    animation: fadeIn 0.4s ease-out;
+}
+
+.card h2,
+.card h3 {
+    color: #16324f;
+    margin-bottom: 15px;
+}
+
+.detail-section {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.job-description {
+    margin: 15px 0 25px;
+    line-height: 1.6;
+    white-space: pre-line;
+}
+
+.apply-form {
+    border-top: 1px solid #e5e5e5;
+    padding-top: 20px;
+}
+
+.banner {
+    background-color: #fff4e6;
+    border-left: 5px solid #f4a261;
+    padding: 15px 20px;
+    border-radius: 5px;
+    margin-bottom: 25px;
+    animation: slideDown 0.5s ease-out;
+}
+
+/* Status badges */
+.badge {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+    color: white;
+    background-color: #6c757d;
+}
+
+.badge-submitted { background-color: #457b9d; }
+.badge-screening { background-color: #8e7dbe; }
+.badge-interview { background-color: #f4a261; }
+.badge-offered { background-color: #2a9d8f; }
+.badge-hired { background-color: #2d6a4f; }
+.badge-rejected { background-color: #d62828; }
+.badge-withdrawn { background-color: #6c757d; }
+.badge-open { background-color: #2a9d8f; }
+.badge-closed { background-color: #6c757d; }
+.badge-admin { background-color: #16324f; }
+.badge-user { background-color: #457b9d; }
+
+/* My applications */
+.application {
+    border: 1px solid #e5e5e5;
+    border-radius: 8px;
+    padding: 18px;
+    margin-bottom: 15px;
+    animation: fadeInUp 0.4s ease-out both;
+}
+
+.application-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+.application h4 {
+    color: #16324f;
+}
+
+/* Step-by-step tracker */
+.pipeline {
+    display: flex;
+    list-style: none;
+    margin: 15px 0;
+}
+
+.pipeline li {
+    flex: 1;
+    text-align: center;
+    font-size: 13px;
+    color: #999;
+}
+
+/* The circle of each step */
+.pipeline .dot {
+    display: block;
+    width: 18px;
+    height: 18px;
+    margin: 0 auto 10px;
+    border-radius: 50%;
+    background-color: #ddd;
+    transition: background-color 0.5s ease;
+}
+
+.pipeline li.done {
+    color: #2a9d8f;
+}
+
+.pipeline li.done .dot {
+    background-color: #2a9d8f;
+}
+
+.pipeline li.current {
+    color: #16324f;
+    font-weight: bold;
+}
+
+.pipeline li.current .dot {
+    background-color: #f4a261;
+    animation: pulse 1.5s ease-in-out infinite;
+}
+
+.pipeline.stopped li {
+    opacity: 0.5;
+}
+
+.interview-box {
+    background-color: #fff4e6;
+    padding: 10px 14px;
+    border-radius: 5px;
+    margin-bottom: 10px;
+}
+
+/* Account page */
+.profile-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+}
+
+.danger-title {
+    margin-top: 30px;
+}
+
+/* Auth pages (login / signup) */
+.container {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.form-card {
+    background: white;
+    width: 100%;
+    max-width: 400px;
+    padding: 35px;
+    border-radius: 10px;
+    border: 1px solid #e5e5e5;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.06);
+    animation: fadeInUp 0.5s ease-out;
+}
+
+.form-card h2 {
+    color: #16324f;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.input-group {
+    margin-bottom: 16px;
+}
+
+.input-group label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: bold;
+    color: #16324f;
+}
+
+.input-group .hint,
+.char-count {
+    display: block;
+    font-size: 12px;
+    color: #777;
+    margin-top: 4px;
+}
+
+.input-group .error {
+    display: block;
+    text-align: left;
+    font-size: 13px;
+    margin-top: 4px;
+    min-height: 16px;
+}
+
+.form-card button[type="submit"] {
+    width: 100%;
+}
+
+.form-message {
+    margin-top: 12px;
+    font-size: 14px;
+}
+
+.form-message.error {
+    color: #d62828;
+    text-align: left;
+}
+
+.form-message.success {
+    color: #2a9d8f;
+}
+
+.switch {
+    margin-top: 16px;
+    text-align: center;
+    font-size: 14px;
+}
+
+.switch a {
+    font-weight: bold;
+}
+
+/* HR dashboard */
+.tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 25px;
+}
+
+.tab {
+    background-color: white;
+    color: #16324f;
+    border: 1px solid #ccc;
+}
+
+.tab:hover {
+    background-color: #e8f1f8;
+}
+
+.tab.active {
+    background-color: #16324f;
+    color: white;
+}
+
+.tab-panel {
+    animation: fadeIn 0.4s ease-out;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.stat {
+    background: white;
+    border-radius: 10px;
+    border: 1px solid #e5e5e5;
+    padding: 20px;
+    text-align: center;
+    animation: popIn 0.5s ease-out both;
+}
+
+.stat .value {
+    display: block;
+    font-size: 32px;
+    font-weight: bold;
+    color: #16324f;
+}
+
+.stat .label {
+    color: #777;
+}
+
+.bar-row {
+    display: grid;
+    grid-template-columns: 120px 1fr 40px;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.bar-track {
+    background-color: #eee;
+    border-radius: 10px;
+    height: 14px;
+    overflow: hidden;
+}
+
+/* The bar fades in and changes width smoothly */
+.bar-fill {
+    height: 100%;
+    border-radius: 10px;
+    transition: width 1s ease-out;
+    animation: fadeIn 1s ease-out;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 20px;
+}
+
+.form-grid .full {
+    grid-column: 1 / -1;
+}
+
+.review-panel {
+    border: 2px solid #f4a261;
+    animation: slideDown 0.4s ease-out;
+}
+
+.cover-letter {
+    background-color: #f5f7fa;
+    padding: 15px;
+    border-radius: 5px;
+    margin: 15px 0;
+    white-space: pre-line;
+}
+
+.table-wrap {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th,
+td {
+    text-align: left;
+    padding: 10px;
+    border-bottom: 1px solid #eee;
+    font-size: 14px;
+}
+
+th {
+    color: #16324f;
+}
+
+tbody tr {
+    transition: background-color 0.3s ease;
+}
+
+tbody tr:hover {
+    background-color: #f5f7fa;
+}
+
+/* Toast messages */
+#toasts {
+    margin: 0 8%;
+}
+
+.toast {
+    background-color: #16324f;
+    color: white;
+    padding: 14px 18px;
+    border-radius: 8px;
+    margin-top: 10px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    animation: slideInRight 0.4s ease-out;
+    transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+.toast-success { background-color: #2a9d8f; }
+.toast-error { background-color: #d62828; }
+
+/* Footer */
+footer {
+    background-color: #16324f;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    margin-top: 30px;
+}
+
+/* Keyframe animations (Lecture 11) */
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideDown {
+    from { opacity: 0; transform: translateY(-15px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideInRight {
+    from { opacity: 0; transform: translateX(40px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes popIn {
+    from { opacity: 0; transform: scale(0.8); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.3); }
+}
+
+/* Responsive Design */
+@media (max-width: 760px) {
+
+    .hero h1 {
+        font-size: 28px;
+    }
+
+    .navbar,
+    .section,
+    .jobs-section {
+        padding-left: 5%;
+        padding-right: 5%;
+    }
+
+    .filters,
+    .toolbar {
+        flex-direction: column;
+    }
+
+    .profile-grid,
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Respect users who turn off animations in their system settings (Lecture 11) */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation: none !important;
+        transition: none !important;
+    }
+}
