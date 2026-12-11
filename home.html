@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Account | HireFlow</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<nav class="navbar">
+  <h2 class="brand">Hire<span>Flow</span></h2>
+  <div class="nav-links" id="navLinks"></div>
+</nav>
+
+<div id="toasts"></div>
+
+<main class="section">
+  <h2 id="welcomeText">Loading...</h2>
+  <p id="roleText" class="section-description"></p>
+
+  <!-- Last viewed job (from the lastViewedJob cookie) -->
+  <div id="lastViewed" class="banner hidden"></div>
+
+  <!-- My applications -->
+  <div class="card" id="applicationsCard">
+    <h3>My Applications</h3>
+    <div id="applications"><p class="placeholder">Loading...</p></div>
+  </div>
+
+  <div class="profile-grid">
+    <!-- Edit profile -->
+    <form id="profileForm" class="card" novalidate>
+      <h3>My Details</h3>
+      <div class="input-group">
+        <label for="profileName">Full name</label>
+        <input type="text" id="profileName" />
+      </div>
+      <div class="input-group">
+        <label for="profileHeadline">Headline (for example: Junior Web Developer)</label>
+        <input type="text" id="profileHeadline" />
+      </div>
+      <div class="input-group">
+        <label for="profilePhone">Phone</label>
+        <input type="text" id="profilePhone" />
+      </div>
+      <button type="submit">Save Details</button>
+      <p id="profileMessage" class="form-message"></p>
+    </form>
+
+    <!-- Change password -->
+    <form id="passwordForm" class="card" novalidate>
+      <h3>Change Password</h3>
+      <div class="input-group">
+        <label for="currentPassword">Current password</label>
+        <input type="password" id="currentPassword" />
+      </div>
+      <div class="input-group">
+        <label for="newPassword">New password</label>
+        <input type="password" id="newPassword" />
+        <span class="hint">8+ characters with upper case, lower case, a number and a special character</span>
+      </div>
+      <button type="submit">Change Password</button>
+      <p id="passwordMessage" class="form-message"></p>
+
+      <h3 class="danger-title">Delete Account</h3>
+      <p class="muted">This removes your account and all your applications.</p>
+      <div id="deleteAccountBox"></div>
+      <p id="deleteMessage" class="form-message"></p>
+    </form>
+  </div>
+</main>
+
+<footer>
+  <p>&copy; 2026 HireFlow. All rights reserved.</p>
+</footer>
+
+
+<script src="config.js"></script>
+<script src="app.js"></script>
+<script src="home.js"></script>
+</body>
+</html>
