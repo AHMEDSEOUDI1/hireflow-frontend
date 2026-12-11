@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>HireFlow | Find Your Next Job</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <h2 class="brand">Hire<span>Flow</span></h2>
+        <div class="nav-links" id="navLinks"></div>
+    </nav>
+
+    <div id="toasts"></div>
+
+    <!-- Hero Section -->
+    <header class="hero">
+        <h1>Find Your Next Job</h1>
+
+        <p>
+            Browse open positions, apply in minutes and follow every step of your application.
+        </p>
+
+        <a href="#jobs" class="hero-btn">See Open Jobs</a>
+    </header>
+
+    <!-- Open Jobs -->
+    <section id="jobs" class="jobs-section">
+
+        <h2>Open Positions</h2>
+
+        <p class="section-description">
+            Search by title or location, or filter by department and job type.
+        </p>
+
+        <div class="filters">
+            <input type="text" id="searchInput" placeholder="Search jobs...">
+            <select id="departmentFilter">
+                <option value="">All departments</option>
+            </select>
+            <select id="typeFilter">
+                <option value="">All job types</option>
+                <option value="full-time">Full-time</option>
+                <option value="part-time">Part-time</option>
+                <option value="internship">Internship</option>
+                <option value="contract">Contract</option>
+            </select>
+        </div>
+
+        <!-- Jobs will be displayed here -->
+        <div id="result" class="jobs-container">
+            <p class="placeholder">Loading jobs...</p>
+        </div>
+
+    </section>
+
+    <!-- Details of the job the user clicked -->
+    <section id="jobDetail" class="section detail-section hidden"></section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 HireFlow. All rights reserved.</p>
+    </footer>
+
+
+    <script src="config.js"></script>
+    <script src="app.js"></script>
+    <script src="script.js"></script>
+
+</body>
+</html>
