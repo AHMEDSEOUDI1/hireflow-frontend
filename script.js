@@ -232,4 +232,44 @@ async function initJobBoard() {
     await getJobs();
 }
 
+// Countdown to Avengers: Doomsday in Egypt.
+// The server sends the seconds left and the page takes 1 off every second,
+// so the time on the user's computer is never used.
+let secondsLeft = null;
+
+async function loadCountdown() {
+    try {
+        const response = await fetch(`${API}/countdown`);
+        const data = await response.json();
+        secondsLeft = data.data.secondsLeft;
+        showCountdown();
+    } catch (error) {
+        console.error(error);
+        document.getElementById('countdownTime').textContent = 'Countdown unavailable';
+    }
+}
+
+function showCountdown() {
+    if (secondsLeft === null) return;
+
+    const days = Math.floor(secondsLeft / 86400);
+    const hours = Math.floor((secondsLeft % 86400) / 3600);
+    const minutes = Math.floor((secondsLeft % 3600) / 60);
+    const seconds = secondsLeft % 60;
+
+    if (secondsLeft === 0) {
+        document.getElementById('countdownTime').textContent = 'Out now in cinemas!';
+    } else {
+        document.getElementById('countdownTime').textContent = `${days}d ${hours}h ${minutes}m ${seconds}s`;
+    }
+}
+
+function tickCountdown() {
+    if (secondsLeft > 0) secondsLeft--;
+    showCountdown();
+}
+
 initJobBoard();
+loadCountdown();
+setInterval(tickCountdown, 1000);       // take 1 second off every second
+setInterval(loadCountdown, 60 * 1000);  // ask the server again every minute

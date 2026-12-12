@@ -82,6 +82,27 @@ a {
     animation: fadeInUp 0.8s ease-out 0.2s both;
 }
 
+.countdown {
+    margin: 30px auto 0;
+    max-width: 320px;
+    padding: 12px 20px;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    border-radius: 8px;
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+.hero .countdown-title {
+    font-size: 14px;
+    margin-bottom: 4px;
+}
+
+.hero .countdown-time {
+    font-size: 24px;
+    font-weight: bold;
+    color: #f4a261;
+    margin-bottom: 0;
+}
+
 .hero-btn {
     display: inline-block;
     background-color: #f4a261;
