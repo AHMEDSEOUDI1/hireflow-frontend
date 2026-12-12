@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HR Dashboard | HireFlow</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<nav class="navbar">
+  <h2 class="brand">Hire<span>Flow</span></h2>
+  <div class="nav-links" id="navLinks"></div>
+</nav>
+
+<div id="toasts"></div>
+
+<main class="section">
+  <h2>HR Dashboard</h2>
+  <p class="section-description">Manage jobs, applications and user accounts.</p>
+
+  <div class="tabs">
+    <button class="tab active" id="tabOverview">Overview</button>
+    <button class="tab" id="tabJobs">Jobs</button>
+    <button class="tab" id="tabApplications">Applications</button>
+    <button class="tab" id="tabUsers">Users</button>
+  </div>
+
+  <!-- Overview -->
+  <section id="panelOverview" class="tab-panel">
+    <div id="stats" class="stats-grid"></div>
+    <div class="card">
+      <h3>Applications by stage</h3>
+      <div id="statusBars"></div>
+    </div>
+  </section>
+
+  <!-- Jobs -->
+  <section id="panelJobs" class="tab-panel hidden">
+    <form id="jobForm" class="card" novalidate>
+      <h3 id="jobFormTitle">Post a New Job</h3>
+      <div class="form-grid">
+        <div class="input-group">
+          <label for="jobTitle">Title</label>
+          <input type="text" id="jobTitle" />
+        </div>
+        <div class="input-group">
+          <label for="jobDepartment">Department</label>
+          <input type="text" id="jobDepartment" />
+        </div>
+        <div class="input-group">
+          <label for="jobLocation">Location</label>
+          <input type="text" id="jobLocation" />
+        </div>
+        <div class="input-group">
+          <label for="jobType">Job type</label>
+          <select id="jobType">
+            <option value="full-time">Full-time</option>
+            <option value="part-time">Part-time</option>
+            <option value="internship">Internship</option>
+            <option value="contract">Contract</option>
+          </select>
+        </div>
+        <div class="input-group">
+          <label for="jobSalary">Monthly salary (EGP)</label>
+          <input type="number" id="jobSalary" min="0" />
+        </div>
+        <div class="input-group">
+          <label for="jobDeadline">Deadline (optional)</label>
+          <input type="date" id="jobDeadline" />
+        </div>
+        <div class="input-group">
+          <label for="jobStatus">Status</label>
+          <select id="jobStatus">
+            <option value="open">Open</option>
+            <option value="closed">Closed</option>
+          </select>
+        </div>
+        <div class="input-group full">
+          <label for="jobDescription">Description (at least 20 characters)</label>
+          <textarea id="jobDescription" rows="4"></textarea>
+        </div>
+      </div>
+      <button type="submit" id="jobSubmitBtn">Post Job</button>
+      <button type="button" id="jobCancelBtn" class="btn-secondary hidden">Cancel Edit</button>
+      <p id="jobMessage" class="form-message"></p>
+    </form>
+
+    <div class="card">
+      <h3>All Jobs</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Title</th><th>Department</th><th>Type</th><th>Deadline</th><th>Status</th><th>Applications</th><th></th></tr>
+          </thead>
+          <tbody id="jobsTable"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Applications -->
+  <section id="panelApplications" class="tab-panel hidden">
+    <div class="toolbar">
+      <input type="text" id="appSearch" placeholder="Search candidate or job..." />
+      <select id="appStatusFilter">
+        <option value="">All stages</option>
+        <option value="submitted">Submitted</option>
+        <option value="screening">Screening</option>
+        <option value="interview">Interview</option>
+        <option value="offered">Offered</option>
+        <option value="hired">Hired</option>
+        <option value="rejected">Not selected</option>
+        <option value="withdrawn">Withdrawn</option>
+      </select>
+    </div>
+
+    <!-- Review panel: shown when HR clicks "Review" -->
+    <form id="reviewPanel" class="card review-panel hidden" novalidate>
+      <h3 id="reviewTitle"></h3>
+      <p id="reviewInfo" class="muted"></p>
+      <p class="cover-letter" id="reviewLetter"></p>
+      <div class="form-grid">
+        <div class="input-group">
+          <label for="reviewStatus">Move to</label>
+          <select id="reviewStatus"></select>
+        </div>
+        <div class="input-group hidden" id="interviewDateGroup">
+          <label for="reviewDate">Interview date</label>
+          <input type="date" id="reviewDate" />
+        </div>
+        <div class="input-group full">
+          <label for="reviewNote">Private HR note (optional)</label>
+          <textarea id="reviewNote" rows="2"></textarea>
+        </div>
+      </div>
+      <button type="submit" id="reviewSaveBtn">Save</button>
+      <button type="button" id="reviewCloseBtn" class="btn-secondary">Close</button>
+      <p id="reviewMessage" class="form-message"></p>
+    </form>
+
+    <div class="card">
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Candidate</th><th>Job</th><th>Stage</th><th>Interview</th><th></th></tr>
+          </thead>
+          <tbody id="applicationsTable"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Users -->
+  <section id="panelUsers" class="tab-panel hidden">
+    <form id="userForm" class="card" novalidate>
+      <h3 id="userFormTitle">Add a User</h3>
+      <div class="form-grid">
+        <div class="input-group">
+          <label for="userName">Full name</label>
+          <input type="text" id="userName" />
+        </div>
+        <div class="input-group">
+          <label for="userEmail">Email</label>
+          <input type="email" id="userEmail" />
+        </div>
+        <div class="input-group">
+          <label for="userPassword">Password</label>
+          <input type="password" id="userPassword" />
+          <span class="hint" id="userPasswordHint">8+ chars with upper, lower, number and special character</span>
+        </div>
+        <div class="input-group">
+          <label for="userRole">Role</label>
+          <select id="userRole">
+            <option value="user">Candidate</option>
+            <option value="admin">HR admin</option>
+          </select>
+        </div>
+      </div>
+      <button type="submit" id="userSubmitBtn">Add User</button>
+      <button type="button" id="userCancelBtn" class="btn-secondary hidden">Cancel Edit</button>
+      <p id="userMessage" class="form-message"></p>
+    </form>
+
+    <div class="card">
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Name</th><th>Email</th><th>Role</th><th>Phone</th><th></th></tr>
+          </thead>
+          <tbody id="usersTable"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>&copy; 2026 HireFlow. All rights reserved.</p>
+</footer>
+
+
+<script src="config.js"></script>
+<script src="app.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>
